@@ -1,0 +1,48 @@
+schema: spec-driven
+
+context: |
+  Project: ThriftReborn (THRIFT) - secondhand clothing marketplace, Panama.
+  Stack: FastAPI (Python, async) backend + SQLAlchemy/Alembic + PostgreSQL + Redis.
+  Frontend: Next.js 14 (App Router) + Tailwind CSS.
+  Realtime: FastAPI WebSockets + Redis Pub/Sub (chat).
+  Payments: Stripe (Visa/MC) + Yappy (Banco General API).
+  Infra: Docker Compose (dev), GitHub Actions CI/CD, Nginx (prod).
+  Status: greenfield - no code yet. Repo layout per PRD section 4.2:
+    backend/app/{api,core,models,schemas,services,websockets}, backend/migrations, backend/tests
+    frontend/{app,components,lib,public}
+    infra/{docker-compose.yml, docker-compose.prod.yml, nginx}
+
+strict_tdd: false
+
+testing:
+  status: not_yet_configured
+  planned:
+    backend: "pytest --cov=app (target >80% on auth, payments, orders)"
+    frontend: "Vitest"
+    lint: "ruff + black (backend), eslint (frontend)"
+    ci: "GitHub Actions: lint -> test -> build -> deploy"
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Reference PRD section(s) being implemented (ThriftReborn_PRD_v1.0.md)
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows (payments, chat, checkout)
+    - Document architecture decisions with rationale
+    - Follow repo structure in PRD section 4.2
+  tasks:
+    - Group by phase (Fase 0-4 per PRD roadmap), use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow repo structure and naming conventions in PRD section 4.2
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "docker compose build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

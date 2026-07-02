@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // .tool_input.new_file_path // empty' | grep -q 'frontend' && docker restart reborn-web-1 2>/dev/null || true",
+            "statusMessage": "Reiniciando contenedor web..."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+services:
+  postgres:
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports: []
+
+  redis:
+    restart: always
+    ports: []
+
+  api:
+    build:
+      context: ../backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    environment:
+      DEBUG: "false"
+      ENV: "production"
+    volumes: []
+    ports: []
+
+  web:
+    build:
+      context: ../frontend
+      target: prod
+    command: npm run start
+    environment:
+      NODE_ENV: production
+    volumes: []
+    ports: []
+
+  nginx:
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  postgres_data:
